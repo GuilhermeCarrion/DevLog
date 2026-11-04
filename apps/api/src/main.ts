@@ -25,5 +25,12 @@ async function bootstrap() {
   });
 
   await app.listen(process.env.PORT ?? 3001);
+
+  // Render free dorme após 15 min sem tráfego: a API se pinga pela URL pública.
+  // ponytail: se a instância cair, só volta na próxima request; aí o ping retoma.
+  const selfUrl = process.env.RENDER_EXTERNAL_URL;
+  if (selfUrl) {
+    setInterval(() => void fetch(`${selfUrl}/health`).catch(() => {}), 600_000);
+  }
 }
 void bootstrap();

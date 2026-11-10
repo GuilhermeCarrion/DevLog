@@ -11,6 +11,7 @@ function PopoverContent({
   className,
   align = 'end',
   sideOffset = 6,
+  collisionPadding = 8, // nunca encosta na borda da tela (celular)
   ...props
 }: React.ComponentProps<typeof PopoverPrimitive.Content>) {
   return (
@@ -18,6 +19,7 @@ function PopoverContent({
       <PopoverPrimitive.Content
         align={align}
         sideOffset={sideOffset}
+        collisionPadding={collisionPadding}
         className={cn(
           'z-50 w-80 rounded-lg border border-border bg-popover p-4 text-popover-foreground shadow-xl outline-none',
           className,

@@ -134,11 +134,13 @@ export function TasksTab({ projectId }: { projectId: string }) {
   return (
     <div className="flex flex-col gap-4">
       {/* Barra única de ações — todos os controles na mesma altura (h-9) e identidade */}
-      <div className="flex flex-wrap items-center gap-2">
+      {/* Celular: filtros meio a meio + linha de ações. sm+: uma linha só */}
+      <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
+        <div className="grid grid-cols-2 gap-2 sm:flex">
         <Select
           value={statusFilter}
           onValueChange={(v) => setStatusFilter(v as TaskStatus | '')}
-          className="w-44"
+          className="w-full sm:w-44"
           options={[
             { value: '', label: 'Todos os status' },
             ...Object.entries(STATUS_LABEL).map(([value, label]) => ({
@@ -150,7 +152,7 @@ export function TasksTab({ projectId }: { projectId: string }) {
         <Select
           value={groupFilter}
           onValueChange={setGroupFilter}
-          className="w-44"
+          className="w-full sm:w-44"
           options={[
             { value: '', label: 'Todos os grupos' },
             ...(groups ?? []).map((g) => ({
@@ -160,18 +162,21 @@ export function TasksTab({ projectId }: { projectId: string }) {
             })),
           ]}
         />
+        </div>
+        <div className="flex gap-2 sm:contents">
         {/* Toggle "Concluídas" — vira accent (igual Nova task) quando ativo */}
         <Button
           variant={showDone ? 'default' : 'outline'}
           onClick={() => setShowDone((v) => !v)}
+          className="max-sm:flex-1"
         >
           <CheckCircle2 className="size-4" />
           Concluídas
         </Button>
         <div className="ml-auto flex gap-2">
-          <Button variant="outline" onClick={openNewGroup}>
-            <FolderPlus className="size-4" />
-            Grupo
+          <Button variant="outline" onClick={openNewGroup} aria-label="Novo grupo" title="Novo grupo" className="max-sm:px-2.5">
+            <FolderPlus aria-hidden="true" className="size-4" />
+            <span className="hidden sm:inline">Grupo</span>
           </Button>
           <Button
             onClick={() => {
@@ -182,6 +187,7 @@ export function TasksTab({ projectId }: { projectId: string }) {
             <Plus className="size-4" />
             Nova task
           </Button>
+        </div>
         </div>
       </div>
 
@@ -275,9 +281,9 @@ export function TasksTab({ projectId }: { projectId: string }) {
                   />
                 )}
                 <div className="flex flex-1 flex-col gap-2 p-3">
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5">
                     <span
-                      className={`text-sm font-medium ${task.status === 'CONCLUIDO' ? 'text-muted-foreground line-through' : ''}`}
+                      className={`min-w-0 break-words text-sm font-medium ${task.status === 'CONCLUIDO' ? 'text-muted-foreground line-through' : ''}`}
                     >
                       {task.title}
                     </span>
@@ -303,7 +309,7 @@ export function TasksTab({ projectId }: { projectId: string }) {
                           e.stopPropagation();
                           handleCopy(task);
                         }}
-                        className="rounded p-1 text-muted-foreground/50 opacity-0 transition-all hover:bg-accent hover:text-foreground group-hover/task:opacity-100 cursor-pointer"
+                        className="rounded p-1 text-muted-foreground/50 opacity-0 focus-within:opacity-100 pointer-coarse:opacity-100 transition-all hover:bg-accent hover:text-foreground group-hover/task:opacity-100 cursor-pointer"
                       >
                         <Copy className="size-3.5" />
                       </button>

@@ -100,8 +100,8 @@ export function SessionCard({
         selected ? 'border-primary ring-1 ring-primary/40' : 'border-border',
       )}
     >
-      <div className="flex items-center gap-2">
-        <div className="min-w-0">
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-2">
+        <div className="min-w-0 break-words">
           <span className="text-sm font-medium">
             {isPlan && session.name ? session.name : session.project.name}
           </span>
@@ -118,7 +118,7 @@ export function SessionCard({
           </span>
         )}
         <div
-          className="ml-auto flex items-center gap-1"
+          className="ml-auto flex flex-wrap items-center gap-1"
           onClick={(e) => e.stopPropagation()}
         >
           {status === 'plano' && (

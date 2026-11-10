@@ -101,12 +101,25 @@ export function useUpdateTransaction() {
   });
 }
 
+// Otimista: o "pago" vira na lista na hora; o servidor confirma em segundo
+// plano (e o resumo atualiza depois). Se falhar, desfaz.
 export function useTogglePaid() {
-  const invalidate = useInvalidate();
+  const qc = useQueryClient();
+  const key = ['wallet', 'transactions'];
   return useMutation({
     mutationFn: (id: string) =>
       api.post<WalletTransaction>(`/wallet/transactions/${id}/toggle-paid`),
-    onSuccess: invalidate,
+    onMutate: async (id) => {
+      await qc.cancelQueries({ queryKey: key });
+      const prev = qc.getQueriesData<WalletTransaction[]>({ queryKey: key });
+      qc.setQueriesData<WalletTransaction[]>({ queryKey: key }, (list) =>
+        list?.map((t) => (t.id === id ? { ...t, paid: !t.paid } : t)),
+      );
+      return { prev };
+    },
+    onError: (_e, _id, ctx) =>
+      ctx?.prev.forEach(([k, data]) => qc.setQueryData(k, data)),
+    onSettled: () => qc.invalidateQueries({ queryKey: ['wallet'] }),
   });
 }
 

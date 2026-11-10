@@ -282,7 +282,7 @@ function MonthOverview({ summary }: { summary: WalletSummary | undefined }) {
 
   return (
     <section className="flex flex-col gap-4 rounded-xl border border-border bg-card p-5">
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
         <Stat
           label="Entra"
           value={summary ? formatBRL(income) : "—"}
@@ -543,7 +543,7 @@ function TxRow({
         {income ? "+" : "−"}
         {formatBRL(t.amount)}
       </span>
-      <div className="flex shrink-0 items-center gap-0.5 opacity-0 transition-opacity group-hover:opacity-100">
+      <div className="flex shrink-0 items-center gap-0.5 opacity-0 focus-within:opacity-100 pointer-coarse:opacity-100 transition-opacity group-hover:opacity-100">
         <button
           onClick={() => onEdit(t)}
           title="Editar"
@@ -651,7 +651,7 @@ function RecorrentesTab({
                   );
                 }}
                 title="Excluir recorrência"
-                className="shrink-0 rounded p-1 text-muted-foreground/60 opacity-0 transition-opacity hover:bg-accent hover:text-destructive group-hover:opacity-100 cursor-pointer"
+                className="shrink-0 rounded p-1 text-muted-foreground/60 opacity-0 focus-within:opacity-100 pointer-coarse:opacity-100 transition-opacity hover:bg-accent hover:text-destructive group-hover:opacity-100 cursor-pointer"
               >
                 <Trash2 className="size-3.5" />
               </button>
@@ -882,7 +882,7 @@ function CaixinhasTab({
                                 {out ? "−" : "+"}
                                 {formatBRL(Math.abs(e.amount))}
                               </span>
-                              <div className="flex shrink-0 items-center gap-0.5 opacity-0 transition-opacity group-hover:opacity-100">
+                              <div className="flex shrink-0 items-center gap-0.5 opacity-0 focus-within:opacity-100 pointer-coarse:opacity-100 transition-opacity group-hover:opacity-100">
                                 <button
                                   onClick={() => onEditEntry(b, e)}
                                   title="Editar"

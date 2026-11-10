@@ -366,7 +366,7 @@ export function CalcTab({
                   {isDiscount ? "−" : ""}
                   {formatBRL(itemSubtotal(item, autoHours))}
                 </span>
-                <div className="flex shrink-0 items-center gap-0.5 opacity-0 transition-opacity group-hover:opacity-100">
+                <div className="flex shrink-0 items-center gap-0.5 opacity-0 focus-within:opacity-100 pointer-coarse:opacity-100 transition-opacity group-hover:opacity-100">
                   <button
                     title="Editar"
                     onClick={() => loadForEdit(item)}

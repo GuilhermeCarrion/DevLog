@@ -46,7 +46,8 @@ export function PixelLogo({ className }: { className?: string }) {
   );
 }
 
-export function Sidebar() {
+// Desktop (lg+): coluna fixa. Celular/tablet: gaveta controlada pelo layout.
+export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
   const pathname = usePathname();
   const { data: me } = useMe();
   const logout = useLogout();
@@ -58,7 +59,18 @@ export function Sidebar() {
     .join('');
 
   return (
-    <aside className="sticky top-0 isolate flex h-screen w-60 shrink-0 flex-col self-start overflow-hidden border-r border-border bg-background">
+    <aside
+      className={cn(
+        'fixed inset-y-0 left-0 z-50 isolate flex h-dvh w-60 shrink-0 flex-col overflow-hidden border-r border-border bg-background transition-[transform,visibility] duration-200',
+        'lg:visible lg:sticky lg:top-0 lg:bottom-auto lg:z-auto lg:translate-x-0 lg:self-start',
+        // fechada: fora da tela e fora da ordem de foco/leitores de tela
+        open ? 'visible translate-x-0' : 'invisible -translate-x-full',
+      )}
+      // fecha ao navegar (qualquer link clicado dentro da gaveta)
+      onClick={(e) => {
+        if ((e.target as HTMLElement).closest('a')) onClose();
+      }}
+    >
       {/* ASCII vivo ocupando a sidebar toda: forte embaixo → some em cima */}
       <div
         aria-hidden="true"

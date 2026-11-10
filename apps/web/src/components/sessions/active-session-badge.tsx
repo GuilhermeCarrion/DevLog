@@ -74,8 +74,9 @@ export function ActiveSessionBadge() {
         <Popover>
           <PopoverTrigger asChild>
             <button
+              aria-label={`Sessão ${running ? 'em andamento' : 'pausada'}: ${elapsed} em ${active.project.name}`}
               className={cn(
-                'flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm font-medium transition-colors cursor-pointer',
+                'flex min-w-0 items-center gap-2 rounded-full border px-3 py-1.5 text-sm font-medium transition-colors cursor-pointer',
                 running
                   ? 'border-primary/40 bg-primary/10 text-primary hover:bg-primary/20'
                   : 'border-border bg-secondary text-muted-foreground hover:bg-accent',
@@ -83,13 +84,13 @@ export function ActiveSessionBadge() {
             >
               <Timer className={cn('size-4', running && 'animate-pulse')} />
               <span className="font-mono">{elapsed}</span>
-              {!running && <span className="text-xs">(pausada)</span>}
-              <span className="max-w-32 truncate text-xs opacity-80">
+              {!running && <span className="hidden text-xs sm:inline">(pausada)</span>}
+              <span className="hidden max-w-32 truncate text-xs opacity-80 sm:inline">
                 {active.project.name}
               </span>
             </button>
           </PopoverTrigger>
-          <PopoverContent className="w-96">
+          <PopoverContent className="w-[min(24rem,calc(100vw-1rem))]">
             <SessionTasksPicker session={active} />
             <p className="mb-2 text-sm font-medium">Captura rápida</p>
             <div className="flex flex-col gap-2">
@@ -124,9 +125,11 @@ export function ActiveSessionBadge() {
             onClick={() => pause.mutate(active.id, { onError: (e) => toast.error(e.message) })}
             disabled={pause.isPending}
             title="Pausar (para o cronômetro, continua a mesma sessão)"
+            aria-label="Pausar sessão"
+            className="max-sm:px-2"
           >
-            <Pause className="size-3" />
-            Pausar
+            <Pause aria-hidden="true" className="size-3" />
+            <span className="hidden sm:inline">Pausar</span>
           </Button>
         ) : (
           <Button
@@ -134,9 +137,11 @@ export function ActiveSessionBadge() {
             onClick={() => resume.mutate(active.id, { onError: (e) => toast.error(e.message) })}
             disabled={resume.isPending}
             title="Retomar a sessão"
+            aria-label="Retomar sessão"
+            className="max-sm:px-2"
           >
-            <Play className="size-3" />
-            Retomar
+            <Play aria-hidden="true" className="size-3" />
+            <span className="hidden sm:inline">Retomar</span>
           </Button>
         )}
 
@@ -144,9 +149,12 @@ export function ActiveSessionBadge() {
           variant="destructive"
           size="sm"
           onClick={() => setFinishOpen(true)}
+          title="Encerrar sessão"
+          aria-label="Encerrar sessão"
+          className="max-sm:px-2"
         >
-          <Square className="size-3" />
-          Encerrar
+          <Square aria-hidden="true" className="size-3" />
+          <span className="hidden sm:inline">Encerrar</span>
         </Button>
       </div>
 

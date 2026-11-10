@@ -372,7 +372,7 @@ export function PeriodsSection({
                     <Wallet className="size-3.5" />
                   </button>
                 )}
-                <div className="flex shrink-0 items-center gap-0.5 opacity-0 transition-opacity group-hover:opacity-100">
+                <div className="flex shrink-0 items-center gap-0.5 opacity-0 focus-within:opacity-100 pointer-coarse:opacity-100 transition-opacity group-hover:opacity-100">
                   <button
                     type="button"
                     title="Reabrir para editar (devolve os custos)"

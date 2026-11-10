@@ -243,8 +243,8 @@ function Board({
   const canDelete = sel && selNode?.kind !== 'project';
 
   return (
-    // ponytail: offsets fixos = sidebar (w-60) e topbar (h-14); se o layout mudar, ajustar aqui
-    <div className="fixed bottom-0 left-60 right-0 top-14 z-30 bg-background">
+    // ponytail: offsets fixos = sidebar (w-60, só lg+) e topbar (h-14); se o layout mudar, ajustar aqui
+    <div className="fixed bottom-0 left-0 right-0 top-14 z-30 bg-background lg:left-60">
       <div
         ref={scroller}
         tabIndex={0}
@@ -843,7 +843,7 @@ function Island({
           <div className={s.vertical ? 'w-64 max-w-full' : 'w-0 min-w-full'}>{header}</div>
         )}
 
-        <div className={cn('flex gap-1.5', s.vertical ? 'flex-col' : 'flex-row items-center')}>
+        <div className={cn('flex gap-1.5', s.vertical ? 'flex-col' : 'flex-row flex-wrap items-center')}>
           {tools.map(({ label, icon: Icon, active, onClick }) => (
             <Button
               key={label}

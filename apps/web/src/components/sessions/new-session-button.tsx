@@ -82,7 +82,7 @@ export function NewSessionButton() {
           Nova Sessão
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-96">
+      <PopoverContent className="w-[min(24rem,calc(100vw-1rem))]">
         <div className="mb-3 grid grid-cols-2 gap-1 rounded-md bg-secondary p-1">
           {(['rapida', 'planejada'] as const).map((t) => (
             <button

@@ -1,6 +1,8 @@
 'use client';
 
+import { Menu } from 'lucide-react';
 import { usePathname } from 'next/navigation';
+import { useEffect, useState } from 'react';
 import { AuthGate } from '@/components/auth/auth-gate';
 import { Sidebar } from '@/components/layout/sidebar';
 import { ActiveSessionBadge } from '@/components/sessions/active-session-badge';
@@ -25,6 +27,15 @@ export default function AppLayout({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
+  const [navOpen, setNavOpen] = useState(false);
+
+  // Esc fecha a gaveta do menu (celular)
+  useEffect(() => {
+    if (!navOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setNavOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [navOpen]);
 
   return (
     <AuthGate mode="protected">
@@ -35,21 +46,36 @@ export default function AppLayout({
         Pular para o conteúdo
       </a>
       <div className="flex min-h-screen">
-        <Sidebar />
+        <Sidebar open={navOpen} onClose={() => setNavOpen(false)} />
+        {navOpen && (
+          <button
+            aria-label="Fechar menu"
+            onClick={() => setNavOpen(false)}
+            className="fixed inset-0 z-[45] bg-black/60 lg:hidden"
+          />
+        )}
         <div className="flex min-w-0 flex-1 flex-col">
-          <header className="sticky top-0 z-40 flex h-14 items-center justify-between gap-3 border-b border-border bg-background/80 px-6 backdrop-blur">
-            <p className="flex items-center gap-2 font-mono text-xs text-muted-foreground" translate="no">
-              <span aria-hidden="true" className="size-1.5 bg-primary" />
-              {terminalPath(pathname)}
-              <span aria-hidden="true" className="h-3.5 w-1.5 animate-pulse bg-muted-foreground/60" />
+          <header className="sticky top-0 z-40 flex h-14 items-center justify-between gap-3 border-b border-border bg-background/80 px-4 backdrop-blur lg:px-6">
+            <button
+              aria-label="Abrir menu"
+              aria-expanded={navOpen}
+              onClick={() => setNavOpen(true)}
+              className="-ml-1 rounded-sm p-2 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 lg:hidden cursor-pointer"
+            >
+              <Menu aria-hidden="true" className="size-5" />
+            </button>
+            <p className="flex min-w-0 flex-1 items-center gap-2 font-mono text-xs text-muted-foreground" translate="no">
+              <span aria-hidden="true" className="size-1.5 shrink-0 bg-primary" />
+              <span className="truncate">{terminalPath(pathname)}</span>
+              <span aria-hidden="true" className="h-3.5 w-1.5 shrink-0 animate-pulse bg-muted-foreground/60" />
             </p>
-            <div className="flex items-center gap-3">
+            <div className="flex shrink-0 items-center gap-2 sm:gap-3">
               <ActiveSessionBadge />
               <NewSessionButton />
             </div>
           </header>
           <main id="conteudo" className="dot-grid flex-1">
-            <div className="mx-auto w-full max-w-6xl p-6">{children}</div>
+            <div className="mx-auto w-full max-w-6xl p-4 lg:p-6">{children}</div>
           </main>
         </div>
       </div>

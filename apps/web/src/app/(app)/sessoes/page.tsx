@@ -96,8 +96,8 @@ export default function SessoesPage() {
       />
 
       {/* Filtros básicos: projeto + status */}
-      <div className="flex flex-wrap items-center gap-2">
-        <div className="w-52">
+      <div className="grid grid-cols-2 items-center gap-2 sm:flex sm:flex-wrap">
+        <div className="min-w-0 sm:w-52">
           <Select
             value={fProject}
             onValueChange={setFProject}
@@ -107,14 +107,14 @@ export default function SessoesPage() {
             ]}
           />
         </div>
-        <div className="w-44">
+        <div className="min-w-0 sm:w-44">
           <Select value={fStatus} onValueChange={setFStatus} options={STATUS_FILTER} />
         </div>
         {(fProject || fStatus) && (
           <Button
             variant="ghost"
             size="sm"
-            className="text-xs"
+            className="text-xs max-sm:col-span-2 max-sm:justify-self-start"
             onClick={() => {
               setFProject('');
               setFStatus('');

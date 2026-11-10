@@ -35,6 +35,7 @@ model User {
   installmentPlans   InstallmentPlan[]
   savingsBoxes       SavingsBox[]
   savingsEntries     SavingsEntry[]
+  canvases           Canvas[]
 }
 
 // ============ Núcleo ============
@@ -62,6 +63,7 @@ model Project {
   costPeriods   CostPeriod[]
   reportProfile ReportProfile?
   walletTransactions WalletTransaction[]
+  canvas             Canvas?
 }
 
 // ============ Calculadora de preço ============
@@ -451,4 +453,22 @@ model SavingsEntry {
   createdAt   DateTime   @default(now())
 
   @@index([userId, boxId])
+}
+
+// ============ Canvas (quadro de planejamento) ============
+
+// Um quadro por projeto (projectId) + um central por usuário (projectId null).
+// O desenho inteiro (formas + conexões) vive em `data` como JSON.
+// ponytail: blob único, last-write-wins; normalizar em tabelas se precisar
+// de consulta por forma ou edição simultânea.
+model Canvas {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  projectId String?  @unique
+  project   Project? @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  data      String
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
 }

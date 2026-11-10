@@ -10,6 +10,7 @@ import {
   Settings,
   Timer,
   Wallet,
+  Waypoints,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -25,6 +26,7 @@ const NAV = [
   { href: '/calculadora', label: 'Calculadora', icon: Calculator },
   { href: '/carteira', label: 'Carteira', icon: Wallet },
   { href: '/relatorio', label: 'Relatório', icon: FileText },
+  { href: '/planejamento', label: 'Planejamento', icon: Waypoints },
   { href: '/configuracoes', label: 'Configurações', icon: Settings },
 ];
 

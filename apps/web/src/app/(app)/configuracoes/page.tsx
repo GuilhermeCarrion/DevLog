@@ -25,7 +25,7 @@ export default function ConfiguracoesPage() {
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
-        eyebrow="08 · Configurações"
+        eyebrow="09 · Configurações"
         title="Configurações"
         accent="& perfil."
         description="Seus dados de conta e um resumo geral dos seus projetos."

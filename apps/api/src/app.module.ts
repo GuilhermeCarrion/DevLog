@@ -3,6 +3,7 @@ import { ConfigModule } from '@nestjs/config';
 import { AgendaModule } from './agenda/agenda.module';
 import { AppController } from './app.controller';
 import { AuthModule } from './auth/auth.module';
+import { CanvasModule } from './canvas/canvas.module';
 import { CostsModule } from './costs/costs.module';
 import { GroupsModule } from './groups/groups.module';
 import { NotesModule } from './notes/notes.module';
@@ -32,6 +33,7 @@ import { WalletModule } from './wallet/wallet.module';
     ReportsModule,
     SummaryModule,
     WalletModule,
+    CanvasModule,
   ],
   controllers: [AppController],
 })

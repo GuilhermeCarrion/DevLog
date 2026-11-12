@@ -8,11 +8,13 @@ import {
   Circle,
   GripVertical,
   Link2,
+  ListTodo,
   Maximize2,
   Minimize2,
   Minus,
   MoveUpRight,
   RotateCw,
+  Search,
   Spline,
   Square,
   Trash2,
@@ -24,13 +26,17 @@ import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { ColorPicker, TAG_COLORS } from '@/components/ui/color-picker';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { PRIORITY_LABEL, STATUS_LABEL } from '@/components/tasks/task-dialog';
 import { DotField } from '@/components/ui/dot-field';
+import { Input } from '@/components/ui/input';
+import { useTasks } from '@/hooks/use-tasks';
 import { api } from '@/lib/api';
 import {
   edgeEnds,
   edgePath,
   makeRope,
   parseCanvas,
+  pruneNodes,
   ropePath,
   stepRope,
   type Rope,
@@ -39,7 +45,7 @@ import {
   type CanvasNode,
   type NodeKind,
 } from '@/lib/canvas';
-import type { Project } from '@/lib/types';
+import type { Project, Task, TaskPriority } from '@/lib/types';
 import { cn } from '@/lib/utils';
 
 // ponytail: área fixa com scroll, sem pan/zoom; trocar por transform se faltar espaço
@@ -47,6 +53,8 @@ const BOARD_W = 3000;
 const BOARD_H = 2000;
 const CARD_W = 260;
 const CARD_H = 132;
+const TASK_W = 220;
+const TASK_H = 92;
 
 type Tool = 'select' | CanvasEdge['kind'];
 type Selection = { type: 'node' | 'edge'; id: string } | null;
@@ -68,14 +76,22 @@ export function CanvasBoard({
     queryFn: () => api.get<{ data: string | null }>(`/canvas${qs}`),
     gcTime: 0, // sempre relê do servidor ao abrir (o estado vivo fica no Board)
   });
-  if (isLoading || !data) {
+  // Tasks do projeto: alimentam o seletor e os cards de task (dados ao vivo)
+  const { data: tasks } = useTasks(projectId ?? '');
+  if (isLoading || !data || (projectId && !tasks)) {
     return <p className="text-sm text-muted-foreground">Carregando…</p>;
+  }
+  let initial = withProjects(parseCanvas(data.data), projects);
+  if (tasks) {
+    const ids = new Set(tasks.map((t) => t.id));
+    initial = pruneNodes(initial, (n) => n.kind !== 'task' || ids.has(n.taskId!));
   }
   return (
     <Board
-      initial={withProjects(parseCanvas(data.data), projects)}
+      initial={initial}
       qs={qs}
       projects={projects}
+      tasks={tasks}
       header={header}
     />
   );
@@ -87,7 +103,7 @@ function withProjects(data: CanvasData, projects?: Project[]): CanvasData {
   if (!projects) return data;
   const active = projects.filter((p) => !p.archived);
   const ids = new Set(active.map((p) => p.id));
-  const nodes = data.nodes.filter((n) => n.kind !== 'project' || ids.has(n.projectId!));
+  const { nodes } = pruneNodes(data, (n) => n.kind !== 'project' || ids.has(n.projectId!));
   const have = new Set(nodes.map((n) => n.projectId));
   active
     .filter((p) => !have.has(p.id))
@@ -103,22 +119,20 @@ function withProjects(data: CanvasData, projects?: Project[]): CanvasData {
         color: TAG_COLORS[0],
       }),
     );
-  const alive = new Set(nodes.map((n) => n.id));
-  return {
-    nodes,
-    edges: data.edges.filter((e) => alive.has(e.from) && alive.has(e.to)),
-  };
+  return pruneNodes({ nodes, edges: data.edges }, () => true);
 }
 
 function Board({
   initial,
   qs,
   projects,
+  tasks,
   header,
 }: {
   initial: CanvasData;
   qs: string;
   projects?: Project[];
+  tasks?: Task[];
   header?: React.ReactNode;
 }) {
   const [data, setData] = useState(initial);
@@ -164,15 +178,47 @@ function Board({
       nodes: d.nodes.map((n) => (n.id === id ? { ...n, ...p } : n)),
     }));
 
-  function addNode(kind: NodeKind) {
+  // Itens novos nascem no centro da área visível (a ilha fica nos cantos),
+  // com uma variação pequena para não empilharem exatamente
+  function spot(w: number, h: number) {
     const s = scroller.current;
+    const jitter = () => (Math.random() - 0.5) * 60;
+    return {
+      x: Math.max(0, (s?.scrollLeft ?? 0) + (s?.clientWidth ?? 800) / 2 - w / 2 + jitter()),
+      y: Math.max(0, (s?.scrollTop ?? 0) + (s?.clientHeight ?? 600) / 2 - h / 2 + jitter()),
+    };
+  }
+
+  // Traz a task para o quadro; se já estiver, seleciona e rola até ela
+  function addTask(task: Task) {
+    const existing = data.nodes.find((n) => n.kind === 'task' && n.taskId === task.id);
+    if (existing) {
+      setSel({ type: 'node', id: existing.id });
+      scroller.current?.scrollTo({ left: existing.x - 80, top: existing.y - 80, behavior: 'smooth' });
+      return;
+    }
+    const node: CanvasNode = {
+      id: crypto.randomUUID(),
+      kind: 'task',
+      taskId: task.id,
+      ...spot(TASK_W, TASK_H),
+      w: TASK_W,
+      h: TASK_H,
+      color: task.group?.color ?? EDGE_COLOR,
+    };
+    setData((d) => ({ ...d, nodes: [...d.nodes, node] }));
+    setSel({ type: 'node', id: node.id });
+  }
+
+  function addNode(kind: NodeKind) {
+    const w = 180;
+    const h = kind === 'text' ? 44 : 90;
     const node: CanvasNode = {
       id: crypto.randomUUID(),
       kind,
-      x: (s?.scrollLeft ?? 0) + 80 + Math.random() * 60,
-      y: (s?.scrollTop ?? 0) + 80 + Math.random() * 60,
-      w: 180,
-      h: kind === 'text' ? 44 : 90,
+      ...spot(w, h),
+      w,
+      h,
       color: paint,
       text: '',
     };
@@ -330,6 +376,9 @@ function Board({
           {data.nodes.map((n) => {
             const project = n.kind === 'project' ? projects?.find((p) => p.id === n.projectId) : undefined;
             if (n.kind === 'project' && !project) return null;
+            const task = n.kind === 'task' ? tasks?.find((t) => t.id === n.taskId) : undefined;
+            if (n.kind === 'task' && !task) return null;
+            const fixed = n.kind === 'project' || n.kind === 'task'; // tamanho/estilo próprios
             const selected = sel?.type === 'node' && sel.id === n.id;
             const isEditing = editing === n.id;
             return (
@@ -341,7 +390,7 @@ function Board({
                   if (tool !== 'select') return;
                   // canto inferior direito = alça nativa de redimensionar
                   const r = e.currentTarget.getBoundingClientRect();
-                  if (n.kind !== 'project' && e.clientX > r.right - 18 && e.clientY > r.bottom - 18) return;
+                  if (!fixed && e.clientX > r.right - 18 && e.clientY > r.bottom - 18) return;
                   e.currentTarget.setPointerCapture(e.pointerId);
                   drag.current = { id: n.id, dx: e.clientX - n.x, dy: e.clientY - n.y };
                 }}
@@ -359,11 +408,11 @@ function Board({
                   const { offsetWidth: w, offsetHeight: h } = e.currentTarget;
                   if (w !== n.w || h !== n.h) patch(n.id, { w, h });
                 }}
-                onDoubleClick={() => n.kind !== 'project' && setEditing(n.id)}
+                onDoubleClick={() => !fixed && setEditing(n.id)}
                 className={cn(
                   'absolute flex touch-none select-none items-center justify-center overflow-hidden text-sm',
                   n.kind === 'ellipse' ? 'rounded-[50%]' : 'rounded-md',
-                  n.kind !== 'project' && 'resize',
+                  !fixed && 'resize',
                   n.kind !== 'text' && 'border',
                   tool === 'select' ? 'cursor-grab active:cursor-grabbing' : 'cursor-crosshair',
                   (selected || pending === n.id) && 'outline outline-2 outline-offset-2 outline-primary',
@@ -375,7 +424,7 @@ function Board({
                   height: n.h,
                   minWidth: 60,
                   minHeight: 32,
-                  ...(n.kind === 'project'
+                  ...(fixed
                     ? { background: 'var(--card)', borderColor: 'var(--border-strong)' }
                     : n.kind === 'text'
                       ? { color: n.color }
@@ -384,6 +433,8 @@ function Board({
               >
                 {project ? (
                   <ProjectCard project={project} />
+                ) : task ? (
+                  <TaskCard task={task} />
                 ) : isEditing ? (
                   <textarea
                     autoFocus
@@ -422,7 +473,7 @@ function Board({
               x = (p.x + q.x) / 2;
               y = (p.y + q.y) / 2 - 14;
             } else return null;
-            const isProject = selNode?.kind === 'project';
+            const noColor = selNode?.kind === 'project' || selNode?.kind === 'task';
             return (
               <div
                 className="absolute z-20 flex items-center gap-1 rounded-md border border-border-strong bg-popover p-1 shadow-xl"
@@ -440,7 +491,7 @@ function Board({
                     setPending(selNode!.id);
                   }}
                 />
-                {!isProject && (
+                {!noColor && (
                   <ColorMenu
                     compact
                     value={selNode?.color ?? selEdge?.color ?? EDGE_COLOR}
@@ -478,6 +529,9 @@ function Board({
               : 'Clique na primeira forma'
             : null
         }
+        tasks={tasks}
+        tasksOnBoard={new Set(data.nodes.map((n) => n.taskId).filter((id): id is string => !!id))}
+        onTask={addTask}
         connKind={connKind}
         connActive={tool !== 'select'}
         onConnection={pickConnection}
@@ -712,6 +766,9 @@ function Island({
   header,
   tools,
   hint,
+  tasks,
+  tasksOnBoard,
+  onTask,
   connKind,
   connActive,
   onConnection,
@@ -721,6 +778,9 @@ function Island({
   header?: React.ReactNode;
   tools: IslandTool[];
   hint: string | null;
+  tasks?: Task[];
+  tasksOnBoard: Set<string>;
+  onTask: (t: Task) => void;
   connKind: ConnKind;
   connActive: boolean;
   onConnection: (k: ConnKind) => void;
@@ -859,6 +919,15 @@ function Island({
               {s.open && label}
             </Button>
           ))}
+          {tasks && (
+            <TaskPicker
+              compact={!s.open}
+              tasks={tasks}
+              onBoard={tasksOnBoard}
+              onPick={onTask}
+              className={toolCls}
+            />
+          )}
           <ConnectionMenu
             compact={!s.open}
             value={connKind}
@@ -878,6 +947,155 @@ function Island({
           Delete apaga · salva sozinho
         </p>
       )}
+    </div>
+  );
+}
+
+const PRIORITY_COLOR: Record<TaskPriority, string> = {
+  ALTA: '#f87171',
+  MEDIA: '#fbbf24',
+  BAIXA: '#9aa0aa',
+};
+
+// Busca as tasks do projeto e traz a escolhida para o quadro
+function TaskPicker({
+  tasks,
+  onBoard,
+  onPick,
+  compact,
+  className,
+}: {
+  tasks: Task[];
+  onBoard: Set<string>;
+  onPick: (t: Task) => void;
+  compact?: boolean;
+  className?: string;
+}) {
+  const [open, setOpen] = useState(false);
+  const [q, setQ] = useState('');
+  const term = q.trim().toLowerCase();
+  // as que ainda não estão no quadro vêm primeiro
+  const list = tasks
+    .filter((t) => t.title.toLowerCase().includes(term))
+    .sort((a, b) => Number(onBoard.has(a.id)) - Number(onBoard.has(b.id)));
+  return (
+    <Popover
+      open={open}
+      onOpenChange={(o) => {
+        setOpen(o);
+        if (!o) setQ('');
+      }}
+    >
+      <PopoverTrigger asChild>
+        <Button
+          size={compact ? 'icon' : 'sm'}
+          variant="outline"
+          aria-label="Trazer task"
+          title="Trazer task do projeto"
+          className={cn(compact && 'size-8', className)}
+        >
+          <ListTodo aria-hidden="true" />
+          {!compact && 'Task'}
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent align="start" className="w-72 p-2">
+        <div className="relative mb-2">
+          <Search
+            aria-hidden="true"
+            className="absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground"
+          />
+          <Input
+            autoFocus // abre para digitar: único campo do popover
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder="Buscar task…"
+            aria-label="Buscar task"
+            className="h-8 pl-8"
+          />
+        </div>
+        <div className="flex max-h-64 flex-col gap-0.5 overflow-y-auto">
+          {!list.length && (
+            <p className="py-4 text-center text-xs text-muted-foreground">
+              {tasks.length ? 'Nenhuma task encontrada.' : 'Nenhuma task neste projeto.'}
+            </p>
+          )}
+          {list.map((t) => (
+            <button
+              key={t.id}
+              onClick={() => {
+                onPick(t);
+                setOpen(false);
+                setQ('');
+              }}
+              className={cn(menuItem, 'text-left')}
+            >
+              <span
+                aria-hidden="true"
+                className="size-2 shrink-0 rounded-full"
+                style={{ background: t.group?.color ?? EDGE_COLOR }}
+              />
+              <span
+                className={cn(
+                  'min-w-0 flex-1 truncate',
+                  t.status === 'CONCLUIDO' && 'text-muted-foreground line-through',
+                )}
+              >
+                {t.title}
+              </span>
+              {onBoard.has(t.id) && (
+                <span className="shrink-0 text-[10px] text-muted-foreground">no quadro</span>
+              )}
+            </button>
+          ))}
+        </div>
+      </PopoverContent>
+    </Popover>
+  );
+}
+
+// Card de task: mais simples que o de projeto e diferente das formas —
+// faixa na cor do grupo, rótulo "TASK", título, prioridade, status e progresso.
+function TaskCard({ task }: { task: Task }) {
+  const done = task.status === 'CONCLUIDO';
+  return (
+    <div className="flex h-full w-full text-foreground">
+      <span
+        aria-hidden="true"
+        className="w-1 shrink-0"
+        style={{ background: task.group?.color ?? EDGE_COLOR }}
+      />
+      <div className="flex min-w-0 flex-1 flex-col gap-1 px-2.5 py-2">
+        <div className="flex items-center gap-1.5">
+          <span className="label-mono text-[9px]">Task</span>
+          <span className="ml-auto inline-flex items-center gap-1 text-[10px] text-muted-foreground">
+            <span
+              aria-hidden="true"
+              className="size-1.5 rounded-full"
+              style={{ background: PRIORITY_COLOR[task.priority] }}
+            />
+            {PRIORITY_LABEL[task.priority]}
+          </span>
+        </div>
+        <p
+          className={cn(
+            'line-clamp-2 text-xs font-medium leading-snug',
+            done && 'text-muted-foreground line-through',
+          )}
+        >
+          {task.title}
+        </p>
+        <div className="mt-auto flex items-center gap-2">
+          <span className="shrink-0 text-[10px] text-muted-foreground">
+            {STATUS_LABEL[task.status]}
+          </span>
+          <div className="h-1 flex-1 overflow-hidden rounded-full bg-secondary">
+            <div className="h-full bg-primary" style={{ width: `${task.progress}%` }} />
+          </div>
+          <span className="font-mono text-[10px] tabular-nums text-muted-foreground">
+            {task.progress}%
+          </span>
+        </div>
+      </div>
     </div>
   );
 }

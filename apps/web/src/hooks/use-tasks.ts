@@ -27,6 +27,7 @@ export function useTasks(
     queryKey: ['tasks', projectId, filters],
     queryFn: () =>
       api.get<Task[]>(`/projects/${projectId}/tasks${qs ? `?${qs}` : ''}`),
+    enabled: !!projectId,
   });
 }
 

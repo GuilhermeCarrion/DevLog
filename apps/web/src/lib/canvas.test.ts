@@ -4,6 +4,7 @@ import {
   edgePath,
   makeRope,
   parseCanvas,
+  pruneNodes,
   ropePath,
   stepRope,
   type CanvasNode,
@@ -47,5 +48,18 @@ describe('canvas', () => {
     expect(mid.y).toBeGreaterThan(20); // barriga para baixo
     expect(motion).toBeLessThan(0.05); // parou de balançar
     expect(ropePath(rope.pts).startsWith('M0,0')).toBe(true);
+  });
+
+  it('pruneNodes remove o nó e as conexões que ficaram soltas', () => {
+    const data = {
+      nodes: [node({ id: 'a' }), node({ id: 'b', kind: 'task', taskId: 't-apagada' }), node({ id: 'c' })],
+      edges: [
+        { id: 'e1', from: 'a', to: 'b', kind: 'rope' as const },
+        { id: 'e2', from: 'a', to: 'c', kind: 'line' as const },
+      ],
+    };
+    const r = pruneNodes(data, (n) => n.kind !== 'task');
+    expect(r.nodes.map((n) => n.id)).toEqual(['a', 'c']);
+    expect(r.edges.map((e) => e.id)).toEqual(['e2']);
   });
 });

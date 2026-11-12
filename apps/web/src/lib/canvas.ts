@@ -1,4 +1,4 @@
-export type NodeKind = 'rect' | 'ellipse' | 'text' | 'project';
+export type NodeKind = 'rect' | 'ellipse' | 'text' | 'project' | 'task';
 
 export interface CanvasNode {
   id: string;
@@ -10,6 +10,7 @@ export interface CanvasNode {
   color: string;
   text?: string;
   projectId?: string; // kind === 'project'
+  taskId?: string; // kind === 'task'
 }
 
 export interface CanvasEdge {
@@ -40,6 +41,13 @@ export function parseCanvas(raw: string | null | undefined): CanvasData {
   } catch {
     return { nodes: [], edges: [] };
   }
+}
+
+// Remove os nós que não passam em `keep` e as conexões que ficaram soltas
+export function pruneNodes(data: CanvasData, keep: (n: CanvasNode) => boolean): CanvasData {
+  const nodes = data.nodes.filter(keep);
+  const alive = new Set(nodes.map((n) => n.id));
+  return { nodes, edges: data.edges.filter((e) => alive.has(e.from) && alive.has(e.to)) };
 }
 
 export const center = (n: CanvasNode): Point => ({

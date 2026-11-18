@@ -20,7 +20,10 @@ export function AuthGate({
   children: React.ReactNode;
 }) {
   const router = useRouter();
-  const { data: user, isLoading, isError } = useMe();
+  const { data, isLoading, isError } = useMe();
+  // Após um 401 o React Query mantém o usuário antigo em `data`; sem isso as
+  // duas guardas brigavam (protegida → /login, visitante → /) em loop.
+  const user = isError ? undefined : data;
 
   useEffect(() => {
     if (isLoading) return;

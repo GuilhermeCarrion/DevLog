@@ -1,0 +1,74 @@
+- generic [active] [ref=e1]:
+  - link "Pular para o conteúdo" [ref=e53] [cursor=pointer]:
+    - /url: "#conteudo"
+  - generic [ref=e54]:
+    - complementary [ref=e55]:
+      - link "DevLog" [ref=e57] [cursor=pointer]:
+        - /url: /
+      - navigation "Principal" [ref=e68]:
+        - paragraph [ref=e69]: Navegação
+        - link "Projetos" [ref=e70] [cursor=pointer]:
+          - /url: /
+        - link "Agenda" [ref=e75] [cursor=pointer]:
+          - /url: /agenda
+        - link "Sessões" [ref=e78] [cursor=pointer]:
+          - /url: /sessoes
+        - link "Notas" [ref=e82] [cursor=pointer]:
+          - /url: /notas
+        - link "Calculadora" [ref=e86] [cursor=pointer]:
+          - /url: /calculadora
+        - link "Carteira" [ref=e89] [cursor=pointer]:
+          - /url: /carteira
+        - link "Relatório" [ref=e93] [cursor=pointer]:
+          - /url: /relatorio
+        - link "Planejamento" [ref=e97] [cursor=pointer]:
+          - /url: /planejamento
+        - link "Configurações" [ref=e105] [cursor=pointer]:
+          - /url: /configuracoes
+      - generic [ref=e110]:
+        - link "Usuário E2E e2e-20261128-162709@devlog.test" [ref=e111] [cursor=pointer]:
+          - /url: /configuracoes
+          - generic [aria-hidden] [ref=e112]: UE
+          - generic [ref=e113]:
+            - generic [ref=e114]: Usuário E2E
+            - generic [ref=e115]: e2e-20261128-162709@devlog.test
+        - button "Sair" [ref=e116] [cursor=pointer]
+    - generic [ref=e120]:
+      - banner [ref=e121]:
+        - paragraph [ref=e122]:
+          - generic [ref=e124]: ~/projetos
+        - button "Nova Sessão" [ref=e127] [cursor=pointer]
+      - main [ref=e129]:
+        - generic [ref=e131]:
+          - generic [ref=e132]:
+            - generic [ref=e136]:
+              - paragraph [ref=e137]: Boa tarde, Usuário · sábado, 28 de novembro
+              - heading "Seus projetos, em movimento." [level=1] [ref=e139]:
+                - text: Seus projetos,
+                - generic [ref=e140]: em movimento.
+              - paragraph [ref=e141]: Tasks, sessões e notas de cada projeto num só lugar. Abra um projeto para continuar de onde parou.
+              - generic [ref=e142]:
+                - button "Novo Projeto" [ref=e143] [cursor=pointer]
+                - link "Ver Agenda" [ref=e145] [cursor=pointer]:
+                  - /url: /agenda
+            - generic [ref=e148]:
+              - generic [ref=e149]:
+                - term [ref=e150]: Projetos ativos
+                - definition [ref=e151]: "0"
+              - generic [ref=e152]:
+                - term [ref=e153]: Tasks
+                - definition [ref=e154]: "0"
+              - generic [ref=e155]:
+                - term [ref=e156]: Sessões
+                - definition [ref=e157]: "0"
+              - generic [ref=e158]:
+                - term [ref=e159]: Notas
+                - definition [ref=e160]: "0"
+          - region [ref=e161]:
+            - heading "Ativos · 0" [level=2] [ref=e163]
+            - generic [ref=e164]:
+              - paragraph [ref=e165]: Nenhum projeto ainda. Crie o primeiro para começar a registrar sessões.
+              - button "Criar Projeto" [ref=e166] [cursor=pointer]
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=e9] [cursor=pointer]
+  - alert [ref=e52]

@@ -19,7 +19,9 @@ export function Providers({ children }: { children: React.ReactNode }) {
     // Sessão perdida no meio do uso (expirou ou cookie bloqueado): em vez de
     // mostrar telas vazias, revalida o /auth/me — o AuthGate leva pro login.
     const onError = (e: unknown, key?: readonly unknown[]) => {
-      if (isUnauthorized(e) && key?.[0] !== 'me') {
+      // Só quando havia alguém logado: na tela de login (senha errada) a
+      // revalidação remontava o formulário e apagava a mensagem de erro.
+      if (isUnauthorized(e) && key?.[0] !== 'me' && client.getQueryData(['me'])) {
         client.invalidateQueries({ queryKey: ['me'] });
       }
     };

@@ -1,0 +1,88 @@
+- generic [active] [ref=f1e1]:
+  - link "Pular para o conteúdo" [ref=f1e52] [cursor=pointer]:
+    - /url: "#conteudo"
+  - generic [ref=f1e53]:
+    - complementary [ref=f1e54]:
+      - link "DevLog" [ref=f1e56] [cursor=pointer]:
+        - /url: /
+      - navigation "Principal" [ref=f1e67]:
+        - paragraph [ref=f1e68]: Navegação
+        - link "Projetos" [ref=f1e69] [cursor=pointer]:
+          - /url: /
+        - link "Agenda" [ref=f1e74] [cursor=pointer]:
+          - /url: /agenda
+        - link "Sessões" [ref=f1e77] [cursor=pointer]:
+          - /url: /sessoes
+        - link "Notas" [ref=f1e81] [cursor=pointer]:
+          - /url: /notas
+        - link "Calculadora" [ref=f1e85] [cursor=pointer]:
+          - /url: /calculadora
+        - link "Carteira" [ref=f1e88] [cursor=pointer]:
+          - /url: /carteira
+        - link "Relatório" [ref=f1e92] [cursor=pointer]:
+          - /url: /relatorio
+        - link "Planejamento" [ref=f1e96] [cursor=pointer]:
+          - /url: /planejamento
+        - link "Configurações" [ref=f1e104] [cursor=pointer]:
+          - /url: /configuracoes
+      - generic [ref=f1e109]:
+        - link "Usuário E2E e2e-20261128-162709@devlog.test" [ref=f1e110] [cursor=pointer]:
+          - /url: /configuracoes
+          - generic [aria-hidden] [ref=f1e111]: UE
+          - generic [ref=f1e112]:
+            - generic [ref=f1e113]: Usuário E2E
+            - generic [ref=f1e114]: e2e-20261128-162709@devlog.test
+        - button "Sair" [ref=f1e115] [cursor=pointer]
+    - generic [ref=f1e119]:
+      - banner [ref=f1e120]:
+        - paragraph [ref=f1e121]:
+          - generic [ref=f1e123]: ~/projetos
+        - button "Nova Sessão" [ref=f1e126] [cursor=pointer]
+      - main [ref=f1e128]:
+        - generic [ref=f1e130]:
+          - generic [ref=f1e131]:
+            - generic [ref=f1e135]:
+              - paragraph [ref=f1e136]: Boa tarde, Usuário · sábado, 28 de novembro
+              - heading "Seus projetos, em movimento." [level=1] [ref=f1e138]:
+                - text: Seus projetos,
+                - generic [ref=f1e139]: em movimento.
+              - paragraph [ref=f1e140]: Tasks, sessões e notas de cada projeto num só lugar. Abra um projeto para continuar de onde parou.
+              - generic [ref=f1e141]:
+                - button "Novo Projeto" [ref=f1e142] [cursor=pointer]
+                - link "Ver Agenda" [ref=f1e144] [cursor=pointer]:
+                  - /url: /agenda
+            - generic [ref=f1e147]:
+              - generic [ref=f1e148]:
+                - term [ref=f1e149]: Projetos ativos
+                - definition [ref=f1e150]: "1"
+              - generic [ref=f1e151]:
+                - term [ref=f1e152]: Tasks
+                - definition [ref=f1e153]: "0"
+              - generic [ref=f1e154]:
+                - term [ref=f1e155]: Sessões
+                - definition [ref=f1e156]: "0"
+              - generic [ref=f1e157]:
+                - term [ref=f1e158]: Notas
+                - definition [ref=f1e159]: "0"
+          - region [ref=f1e191]:
+            - heading "Ativos · 1" [level=2] [ref=f1e192]
+            - article [ref=f1e194]:
+              - generic [ref=f1e195]:
+                - generic [ref=f1e196]: Projeto 01
+                - generic [ref=f1e197]:
+                  - button "Editar Projeto E2E" [ref=f1e198] [cursor=pointer]
+                  - button "Arquivar Projeto E2E" [ref=f1e202] [cursor=pointer]
+              - heading [level=3] [ref=f1e206]:
+                - link "Projeto E2E" [ref=f1e207] [cursor=pointer]:
+                  - /url: /projetos/cmx0szang0002yuak8es64rtf
+              - paragraph [ref=f1e208]: Criado pelo teste automatizado
+              - generic [ref=f1e209]:
+                - generic [ref=f1e210]: 0 tasks
+                - generic [ref=f1e211]: 0 sessões
+                - generic [ref=f1e212]: 0 notas
+  - region "Notifications alt+T":
+    - list:
+      - listitem [ref=f1e216]:
+        - generic [ref=f1e220]: Projeto criado!
+  - button "Open Next.js Dev Tools" [ref=f1e9] [cursor=pointer]
+  - alert [ref=f1e50]

@@ -9,5 +9,8 @@
     "dev:web": "npm run dev --workspace web",
     "db:up": "docker compose up -d",
     "db:migrate": "npm run prisma:migrate --workspace api"
+  },
+  "devDependencies": {
+    "@playwright/mcp": "0.0.84"
   }
 }

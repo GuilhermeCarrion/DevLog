@@ -1,0 +1,111 @@
+- generic [ref=f2e1]:
+  - link "Pular para o conteúdo" [ref=f2e13] [cursor=pointer]:
+    - /url: "#conteudo"
+  - generic [ref=f2e14]:
+    - complementary [ref=f2e15]:
+      - link "DevLog" [ref=f2e17] [cursor=pointer]:
+        - /url: /
+      - navigation "Principal" [ref=f2e28]:
+        - paragraph [ref=f2e29]: Navegação
+        - link "Projetos" [ref=f2e30] [cursor=pointer]:
+          - /url: /
+        - link "Agenda" [ref=f2e33] [cursor=pointer]:
+          - /url: /agenda
+        - link "Sessões" [ref=f2e36] [cursor=pointer]:
+          - /url: /sessoes
+        - link "Notas" [ref=f2e40] [cursor=pointer]:
+          - /url: /notas
+        - link "Calculadora" [ref=f2e44] [cursor=pointer]:
+          - /url: /calculadora
+        - link "Carteira" [ref=f2e47] [cursor=pointer]:
+          - /url: /carteira
+        - link "Relatório" [ref=f2e51] [cursor=pointer]:
+          - /url: /relatorio
+        - link "Planejamento" [ref=f2e55] [cursor=pointer]:
+          - /url: /planejamento
+        - link "Configurações" [ref=f2e63] [cursor=pointer]:
+          - /url: /configuracoes
+      - generic [ref=f2e68]:
+        - link "Usuário E2E e2e-20261128-162709@devlog.test" [ref=f2e69] [cursor=pointer]:
+          - /url: /configuracoes
+          - generic [aria-hidden] [ref=f2e70]: UE
+          - generic [ref=f2e71]:
+            - generic [ref=f2e72]: Usuário E2E
+            - generic [ref=f2e73]: e2e-20261128-162709@devlog.test
+        - button "Sair" [ref=f2e74] [cursor=pointer]
+    - generic [ref=f2e78]:
+      - banner [ref=f2e79]:
+        - paragraph [ref=f2e80]:
+          - generic [ref=f2e82]: ~/carteira
+        - button "Nova Sessão" [ref=f2e85] [cursor=pointer]
+      - main [ref=f2e87]:
+        - generic [ref=f2e195]:
+          - generic [ref=f2e198]:
+            - generic [ref=f2e199]:
+              - generic [ref=f2e200]: 06 · Carteira
+              - heading "Carteirado mês." [level=1] [ref=f2e202]
+            - generic [ref=f2e204]:
+              - button "Mês anterior" [ref=f2e205] [cursor=pointer]
+              - button "novembro de 2026" [ref=f2e208] [cursor=pointer]
+              - button "Próximo mês" [ref=f2e209] [cursor=pointer]
+          - generic [ref=f2e212]:
+            - generic [ref=f2e213]:
+              - generic [ref=f2e214]:
+                - generic [ref=f2e215]: Entra
+                - generic [ref=f2e216]: R$ 0,00
+                - generic [ref=f2e217]: R$ 0,00 recebido
+              - generic [ref=f2e218]:
+                - generic [ref=f2e219]: Sai previsto
+                - generic [ref=f2e220]: R$ 150,00
+                - generic [ref=f2e221]: R$ 0,00 ainda a pagar
+              - generic [ref=f2e222]:
+                - generic [ref=f2e223]: Sobra
+                - generic [ref=f2e224]: "-R$ 150,00"
+                - generic [ref=f2e225]: acumulado -R$ 150,00
+            - generic [ref=f2e261]:
+              - 'generic "Sem categoria: R$ 150,00" [ref=f2e263]'
+              - generic [ref=f2e264]:
+                - generic [ref=f2e265]: sem entradas no mês
+                - generic [ref=f2e266]:
+                  - text: Sem categoria
+                  - generic [ref=f2e268]: R$ 150,00
+          - generic [ref=f2e226]:
+            - generic [ref=f2e227]:
+              - button "Saída (clique p/ entrada)" [ref=f2e228] [cursor=pointer]
+              - 'textbox "Gasto… ex: Mercado" [active] [ref=f2e230]'
+              - textbox "R$ 0,00" [ref=f2e231]
+              - textbox [ref=f2e232]: 2026-11-28
+              - combobox [ref=f2e233] [cursor=pointer]:
+                - generic [ref=f2e234]: Sem categoria
+              - combobox [aria-hidden] [ref=f2e237]
+              - button "Lançar" [ref=f2e238] [cursor=pointer]
+            - button "Simular parcela" [ref=f2e239] [cursor=pointer]
+          - generic [ref=f2e270]:
+            - generic [ref=f2e271]:
+              - heading "Pago / recebido" [level=3] [ref=f2e273]
+              - generic [ref=f2e274]: "1"
+            - generic [ref=f2e276]:
+              - button "Marcar como pendente" [ref=f2e278] [cursor=pointer]
+              - generic [ref=f2e279]: "28"
+              - generic [ref=f2e280]: Mercado E2E
+              - generic [ref=f2e282]: −R$ 150,00
+              - generic [ref=f2e283]:
+                - button "Editar" [ref=f2e284] [cursor=pointer]
+                - button "Excluir" [ref=f2e288] [cursor=pointer]
+            - generic [ref=f2e292]:
+              - generic [ref=f2e293]: Total
+              - generic [ref=f2e294]: −R$ 150,00
+          - generic [ref=f2e245]:
+            - generic [ref=f2e246]:
+              - heading "Gerenciar" [level=2] [ref=f2e247]
+              - generic [ref=f2e248]:
+                - button "Recorrentes" [ref=f2e249] [cursor=pointer]
+                - button "Parcelas" [ref=f2e250] [cursor=pointer]
+                - button "Caixinhas" [ref=f2e251] [cursor=pointer]
+                - button "Categorias" [ref=f2e252] [cursor=pointer]
+            - generic [ref=f2e253]:
+              - button "Nova recorrência" [ref=f2e254] [cursor=pointer]
+              - paragraph [ref=f2e260]: Nenhuma recorrência.
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=f2e9] [cursor=pointer]
+  - alert [ref=f2e192]

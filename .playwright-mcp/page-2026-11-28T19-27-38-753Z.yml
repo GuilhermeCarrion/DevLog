@@ -1,0 +1,30 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e169]:
+    - banner [ref=e172]:
+      - generic [ref=e173]: DevLog
+      - generic [ref=e184]: Sessões · Tasks · Relatórios
+    - main [ref=e185]:
+      - generic [ref=e186]:
+        - paragraph [ref=e187]: Registro de trabalho
+        - heading "Seu trabalho, bem registrado." [level=1] [ref=e189]:
+          - text: Seu trabalho,
+          - generic [ref=e190]: bem registrado.
+      - generic [ref=e191]:
+        - generic [ref=e192]: Entrar
+        - generic [ref=e195]:
+          - generic [ref=e196]:
+            - generic [ref=e197]: Email
+            - textbox "Email" [ref=e198]:
+              - /placeholder: voce@email.com
+          - generic [ref=e199]:
+            - generic [ref=e200]: Senha
+            - textbox "Senha" [ref=e201]:
+              - /placeholder: ••••••••
+          - button "Entrar" [ref=e202] [cursor=pointer]
+          - paragraph [ref=e203]:
+            - text: Não tem conta?
+            - link "Criar conta" [ref=e204] [cursor=pointer]:
+              - /url: /registro
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=e9] [cursor=pointer]
+  - alert [ref=e52]

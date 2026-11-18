@@ -1,0 +1,170 @@
+- generic:
+  - link [aria-hidden]:
+    - /url: "#conteudo"
+    - text: Pular para o conteúdo
+  - generic [aria-hidden]:
+    - complementary:
+      - link:
+        - /url: /
+        - generic: DevLog
+      - navigation:
+        - paragraph: Navegação
+        - link:
+          - /url: /
+          - text: Projetos
+        - link:
+          - /url: /agenda
+          - text: Agenda
+        - link:
+          - /url: /sessoes
+          - text: Sessões
+        - link:
+          - /url: /notas
+          - text: Notas
+        - link:
+          - /url: /calculadora
+          - text: Calculadora
+        - link:
+          - /url: /carteira
+          - text: Carteira
+        - link:
+          - /url: /relatorio
+          - text: Relatório
+        - link:
+          - /url: /planejamento
+          - text: Planejamento
+        - link:
+          - /url: /configuracoes
+          - text: Configurações
+      - generic:
+        - generic:
+          - link:
+            - /url: /configuracoes
+            - generic [aria-hidden]: UE
+            - generic:
+              - generic: Usuário E2E
+              - generic: e2e-20261128-162709@devlog.test
+          - button
+    - generic:
+      - banner:
+        - paragraph:
+          - generic: ~/projetos/…
+        - generic:
+          - button: Nova Sessão
+      - main:
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - link:
+                      - /url: /
+                      - text: Projetos
+                  - heading [level=1]: Projeto E2E
+                  - paragraph: Criado pelo teste automatizado
+                  - generic: 0 tasks · 0 sessões · 0 notas
+                - generic:
+                  - button: Editar Projeto
+            - tablist:
+              - tab [selected]: Tasks
+              - tab: Sessões
+              - tab: Calculadora
+              - tab: Canvas
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - generic:
+                      - combobox:
+                        - generic: Todos os status
+                      - combobox:
+                        - generic: Todos os grupos
+                    - generic:
+                      - button: Concluídas
+                      - generic:
+                        - button:
+                          - generic: Grupo
+                        - button: Nova task
+                  - paragraph: Nenhuma task.
+              - generic:
+                - generic:
+                  - generic:
+                    - heading [level=3]: Calculadora de preço
+                    - button: Gerenciar
+                  - generic:
+                    - paragraph: Preço sugerido
+                    - paragraph: R$ 0,00
+                  - generic:
+                    - generic:
+                      - generic: Custos
+                      - generic: R$ 0,00
+                    - generic:
+                      - generic: Mão de obra · 0.0h
+                      - generic: R$ 0,00
+                  - generic:
+                    - generic:
+                      - generic: Margem
+                      - generic:
+                        - textbox: "30"
+                      - generic: "%"
+                    - generic: +R$ 0,00
+                - complementary:
+                  - generic:
+                    - heading [level=3]: Notas & recados
+                  - generic:
+                    - textbox:
+                      - /placeholder: Escreva um recado rápido…
+                    - button [disabled]: Adicionar recado
+                  - generic:
+                    - paragraph: Nenhum recado ainda.
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=f1e9] [cursor=pointer]
+  - alert
+  - dialog [aria-hidden]:
+    - generic:
+      - heading [level=2]: Nova task
+    - generic:
+      - generic:
+        - generic: Título
+        - textbox:
+          - /placeholder: O que precisa ser feito
+          - text: Escrever testes E2E
+      - generic:
+        - generic: Descrição
+        - textbox:
+          - /placeholder: Mantida atualizada, vira a justificativa do relatório
+      - generic:
+        - generic:
+          - generic: Status
+          - combobox:
+            - generic: Backlog
+          - combobox [aria-hidden]
+        - generic:
+          - generic: Prioridade
+          - combobox [expanded]:
+            - generic: Média
+          - combobox [aria-hidden]
+      - generic:
+        - generic:
+          - generic: Grupo
+          - combobox:
+            - generic: Sem grupo
+          - combobox [aria-hidden]
+        - generic:
+          - generic:
+            - text: "Progresso:"
+            - generic: 0%
+          - slider: "0"
+      - generic:
+        - generic: Anotações
+        - textbox:
+          - /placeholder: Notas soltas sobre esta task
+      - generic:
+        - button: Cancelar
+        - button: Criar
+    - button
+  - listbox [ref=f1e357]:
+    - option "Baixa" [ref=f1e358] [cursor=pointer]
+    - option "Média" [active] [selected] [ref=f1e360] [cursor=pointer]
+    - option "Alta" [ref=f1e365] [cursor=pointer]

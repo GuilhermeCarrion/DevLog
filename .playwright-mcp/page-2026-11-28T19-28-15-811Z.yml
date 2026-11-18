@@ -1,0 +1,109 @@
+- generic:
+  - link [aria-hidden]:
+    - /url: "#conteudo"
+    - text: Pular para o conteúdo
+  - generic [aria-hidden]:
+    - complementary:
+      - link:
+        - /url: /
+        - generic: DevLog
+      - navigation:
+        - paragraph: Navegação
+        - link:
+          - /url: /
+          - text: Projetos
+        - link:
+          - /url: /agenda
+          - text: Agenda
+        - link:
+          - /url: /sessoes
+          - text: Sessões
+        - link:
+          - /url: /notas
+          - text: Notas
+        - link:
+          - /url: /calculadora
+          - text: Calculadora
+        - link:
+          - /url: /carteira
+          - text: Carteira
+        - link:
+          - /url: /relatorio
+          - text: Relatório
+        - link:
+          - /url: /planejamento
+          - text: Planejamento
+        - link:
+          - /url: /configuracoes
+          - text: Configurações
+      - generic:
+        - generic:
+          - link:
+            - /url: /configuracoes
+            - generic [aria-hidden]: UE
+            - generic:
+              - generic: Usuário E2E
+              - generic: e2e-20261128-162709@devlog.test
+          - button
+    - generic:
+      - banner:
+        - paragraph:
+          - generic: ~/projetos
+        - generic:
+          - button: Nova Sessão
+      - main:
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - paragraph: Boa tarde, Usuário · sábado, 28 de novembro
+                  - heading [level=1]:
+                    - text: Seus projetos,
+                    - generic: em movimento.
+                  - paragraph: Tasks, sessões e notas de cada projeto num só lugar. Abra um projeto para continuar de onde parou.
+                  - generic:
+                    - button: Novo Projeto
+                    - link:
+                      - /url: /agenda
+                      - text: Ver Agenda
+              - generic:
+                - generic:
+                  - term: Projetos ativos
+                  - definition: "0"
+                - generic:
+                  - term: Tasks
+                  - definition: "0"
+                - generic:
+                  - term: Sessões
+                  - definition: "0"
+                - generic:
+                  - term: Notas
+                  - definition: "0"
+            - region:
+              - generic:
+                - heading [level=2]: Ativos · 0
+              - generic:
+                - paragraph: Nenhum projeto ainda. Crie o primeiro para começar a registrar sessões.
+                - button: Criar Projeto
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=f1e9] [cursor=pointer]
+  - alert
+  - dialog [ref=f1e168]:
+    - heading "Novo projeto" [level=2] [ref=f1e170]
+    - generic [ref=f1e171]:
+      - generic [ref=f1e172]:
+        - generic [ref=f1e173]: Nome
+        - textbox "Nome" [active] [ref=f1e174]:
+          - /placeholder: "ex: TCC, DevLog, Moven…"
+      - generic [ref=f1e175]:
+        - generic [ref=f1e176]: Descrição
+        - textbox "Descrição" [ref=f1e177]:
+          - /placeholder: Do que se trata este projeto, objetivos, contexto…
+      - generic [ref=f1e178]:
+        - generic [ref=f1e179]: Tags
+        - button "Nova tag" [ref=f1e182] [cursor=pointer]
+      - generic [ref=f1e184]:
+        - button "Cancelar" [ref=f1e185] [cursor=pointer]
+        - button "Criar" [ref=f1e186] [cursor=pointer]
+    - button "Fechar" [ref=f1e187] [cursor=pointer]

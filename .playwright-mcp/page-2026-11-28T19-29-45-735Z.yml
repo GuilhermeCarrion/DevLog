@@ -1,0 +1,109 @@
+- generic [active] [ref=f2e1]:
+  - link "Pular para o conteúdo" [ref=f2e13] [cursor=pointer]:
+    - /url: "#conteudo"
+  - generic [ref=f2e14]:
+    - complementary [ref=f2e15]:
+      - link "DevLog" [ref=f2e17] [cursor=pointer]:
+        - /url: /
+      - navigation "Principal" [ref=f2e28]:
+        - paragraph [ref=f2e29]: Navegação
+        - link "Projetos" [ref=f2e30] [cursor=pointer]:
+          - /url: /
+        - link "Agenda" [ref=f2e33] [cursor=pointer]:
+          - /url: /agenda
+        - link "Sessões" [ref=f2e36] [cursor=pointer]:
+          - /url: /sessoes
+        - link "Notas" [ref=f2e40] [cursor=pointer]:
+          - /url: /notas
+        - link "Calculadora" [ref=f2e44] [cursor=pointer]:
+          - /url: /calculadora
+        - link "Carteira" [ref=f2e47] [cursor=pointer]:
+          - /url: /carteira
+        - link "Relatório" [ref=f2e51] [cursor=pointer]:
+          - /url: /relatorio
+        - link "Planejamento" [ref=f2e55] [cursor=pointer]:
+          - /url: /planejamento
+        - link "Configurações" [ref=f2e63] [cursor=pointer]:
+          - /url: /configuracoes
+      - generic [ref=f2e68]:
+        - link "Usuário E2E e2e-20261128-162709@devlog.test" [ref=f2e69] [cursor=pointer]:
+          - /url: /configuracoes
+          - generic [aria-hidden] [ref=f2e70]: UE
+          - generic [ref=f2e71]:
+            - generic [ref=f2e72]: Usuário E2E
+            - generic [ref=f2e73]: e2e-20261128-162709@devlog.test
+        - button "Sair" [ref=f2e74] [cursor=pointer]
+    - generic [ref=f2e78]:
+      - banner [ref=f2e79]:
+        - paragraph [ref=f2e80]:
+          - generic [ref=f2e82]: ~/projetos/…
+        - button "Nova Sessão" [ref=f2e85] [cursor=pointer]
+      - main [ref=f2e87]:
+        - generic [ref=f2e89]:
+          - generic [ref=f2e92]:
+            - generic [ref=f2e93]:
+              - link "Projetos" [ref=f2e96] [cursor=pointer]:
+                - /url: /
+              - heading "Projeto E2E" [level=1] [ref=f2e99]
+              - paragraph [ref=f2e100]: Criado pelo teste automatizado
+              - generic [ref=f2e101]: 1 tasks · 0 sessões · 0 notas
+            - button "Editar Projeto" [ref=f2e104] [cursor=pointer]
+          - tablist [ref=f2e108]:
+            - tab "Tasks" [selected] [ref=f2e109] [cursor=pointer]
+            - tab "Sessões" [ref=f2e110] [cursor=pointer]
+            - tab "Calculadora" [ref=f2e111] [cursor=pointer]
+            - tab "Canvas" [ref=f2e112] [cursor=pointer]
+          - generic [ref=f2e113]:
+            - generic [ref=f2e115]:
+              - generic [ref=f2e116]:
+                - generic [ref=f2e117]:
+                  - combobox [ref=f2e118] [cursor=pointer]:
+                    - generic [ref=f2e119]: Todos os status
+                  - combobox [ref=f2e122] [cursor=pointer]:
+                    - generic [ref=f2e123]: Todos os grupos
+                - generic [ref=f2e126]:
+                  - button "Concluídas" [ref=f2e127] [cursor=pointer]
+                  - generic [ref=f2e131]:
+                    - button "Novo grupo" [ref=f2e132] [cursor=pointer]:
+                      - generic [ref=f2e135]: Grupo
+                    - button "Nova task" [ref=f2e136] [cursor=pointer]
+              - generic [ref=f2e138]:
+                - heading "Sem grupo" [level=3] [ref=f2e140]
+                - generic [ref=f2e143] [cursor=pointer]:
+                  - generic [ref=f2e144]:
+                    - generic [ref=f2e145]: Escrever testes E2E
+                    - generic [ref=f2e146]:
+                      - button "Copiar como texto" [ref=f2e147]
+                      - generic [ref=f2e151]: Em andamento
+                      - generic [ref=f2e152]: Alta
+                  - generic [ref=f2e153]: 0%
+            - generic [ref=f2e156]:
+              - generic [ref=f2e157]:
+                - generic [ref=f2e158]:
+                  - heading "Calculadora de preço" [level=3] [ref=f2e161]
+                  - button "Gerenciar" [ref=f2e162] [cursor=pointer]
+                - generic [ref=f2e163]:
+                  - paragraph [ref=f2e164]: Preço sugerido
+                  - paragraph [ref=f2e165]: R$ 0,00
+                - generic [ref=f2e166]:
+                  - generic [ref=f2e167]:
+                    - generic [ref=f2e169]: Custos
+                    - generic [ref=f2e170]: R$ 0,00
+                  - generic [ref=f2e171]:
+                    - generic [ref=f2e173]: Mão de obra · 0.0h
+                    - generic [ref=f2e174]: R$ 0,00
+                - generic [ref=f2e175]:
+                  - generic [ref=f2e176]:
+                    - generic [ref=f2e177]: Margem
+                    - textbox [ref=f2e179]: "30"
+                    - generic [ref=f2e180]: "%"
+                  - generic [ref=f2e181]: +R$ 0,00
+              - complementary [ref=f2e182]:
+                - heading "Notas & recados" [level=3] [ref=f2e187]
+                - generic [ref=f2e188]:
+                  - textbox "Escreva um recado rápido…" [ref=f2e189]
+                  - button "Adicionar recado" [disabled]
+                - paragraph [ref=f2e191]: Nenhum recado ainda.
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=f2e9] [cursor=pointer]
+  - alert [ref=f2e192]

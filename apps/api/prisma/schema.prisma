@@ -36,6 +36,7 @@ model User {
   savingsBoxes       SavingsBox[]
   savingsEntries     SavingsEntry[]
   canvases           Canvas[]
+  memberships        ProjectMember[]
 }
 
 // ============ Núcleo ============
@@ -64,6 +65,26 @@ model Project {
   reportProfile ReportProfile?
   walletTransactions WalletTransaction[]
   canvas             Canvas?
+  members            ProjectMember[]
+}
+
+enum ProjectRole {
+  OWNER // dono: faz tudo no projeto
+  MEMBER // membro: colabora, mas não administra
+}
+
+// Quem participa de cada projeto. O dono também tem uma linha aqui.
+model ProjectMember {
+  id String @id @default(cuid())
+  projectId String
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  userId String 
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role ProjectRole @default(MEMBER)
+  createdAt DateTime @default(now())
+
+  @@unique([project, userId]) // a mesma pessoa não entra duas vezes
+  @@index([userId])
 }
 
 // ============ Calculadora de preço ============
